@@ -1,6 +1,8 @@
 #!/usr/bin/env python
-import os, sys
-if __name__ == '__main__':
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ecolife.settings')
-    from django.core.management import execute_from_command_line
-    execute_from_command_line(sys.argv)
+ALLOWED_HOSTS = ["eco-life-1-ikn7.onrender.com", "127.0.0.1", "localhost"]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://eco-life-1-ikn7.onrender.com",
+]
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
