@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}{% block c %}
+<div class="hero2"><div class="lf">💧</div><div class="gr"><h2>Monitoring</h2><p>Kundalik suv, elektr va chiqindi sarfini kiriting va tarixni kuzating.</p></div></div>
+<div class="pn sp"><h3>➕ Yangi yozuv</h3><form method="post">{% csrf_token %}<div class="frm">
+<label>💧 Suv (L)<input name="water" type="number" step="any" min="0"></label><label>⚡ Elektr (kWh)<input name="electricity" type="number" step="any" min="0"></label>
+<label>♻️ Chiqindi (kg)<input name="waste" type="number" step="any" min="0"></label><label>📝 Izoh<input name="note"></label></div><button class="btn">✓ Saqlash</button></form></div>
+<div class="pn"><h3>📜 Tarix</h3><table><tr><th>Sana</th><th>💧 Suv</th><th>⚡ Elektr</th><th>♻️ Chiqindi</th><th>Izoh</th></tr>
+{% for r in rows %}<tr><td>{{ r.created|date:'d-m-Y H:i' }}</td><td>{{ r.water|floatformat:1 }}</td><td>{{ r.electricity|floatformat:1 }}</td><td>{{ r.waste|floatformat:1 }}</td><td>{{ r.note }}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">Hali ma’lumot kiritilmagan.</td></tr>{% endfor %}</table></div>{% endblock %}

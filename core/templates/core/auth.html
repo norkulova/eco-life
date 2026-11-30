@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}{% block c %}<div class="pn narrow"><h2>{% if mode == 'register' %}Ro‘yxatdan o‘tish{% else %}Kirish{% endif %}</h2>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}<form method="post">{% csrf_token %}
+{% if mode == 'register' %}<input name="f" placeholder="Ism" required><input name="l" placeholder="Familiya" required><input name="phone" placeholder="+998 90 123 45 67" required>
+<button class="btn">Telegram orqali tasdiqlash</button><p><a href="{% url 'login' %}">Akkauntim bor</a></p>
+{% elif mode == 'code' %}<input type="hidden" name="step" value="code"><input type="hidden" name="phone" value="{{ phone }}"><p>Kod Telegramga yuborildi.</p><input name="code" placeholder="6 xonali kod" maxlength="6" required autofocus><button class="btn">Kirish</button>
+{% else %}<input type="hidden" name="step" value="phone"><input name="phone" placeholder="+998 90 123 45 67" required><button class="btn">Kod yuborish</button><p><a href="{% url 'register' %}">Ro‘yxatdan o‘tish</a></p>{% endif %}
+</form></div>{% endblock %}

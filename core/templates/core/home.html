@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoLife — Better Habits • Greener Future</title><link rel="stylesheet" href="{% static 'core/style.css' %}"></head>
+<body>
+<header class="nav"><a class="logo" href="/">🌿 EcoLife</a>
+<nav><a href="#imkon">Imkoniyatlar</a>{% if user.is_authenticated %}<a href="{% url 'dashboard' %}" class="btn">Panel</a>{% else %}<a href="{% url 'login' %}">Kirish</a><a href="{% url 'register' %}" class="btn">Ro‘yxatdan o‘tish</a>{% endif %}</nav></header>
+<section class="hero"><canvas id="cosmos"></canvas>
+<div class="tx"><p class="tag">Better Habits • Greener Future</p>
+<h1>Kichik odatlar —<br>katta o‘zgarishlar</h1>
+<p>Suv, elektr va chiqindi sarfingizni kuzating, challenge’larda qatnashing va tabiat uchun har kuni bir qadam tashlang.</p>
+<a href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'register' %}{% endif %}" class="btn big">Boshlash</a></div></section>
+<section id="imkon" class="wrap"><h2>Imkoniyatlar</h2><div class="grid">
+<div class="card"><b>💧 Monitoring</b><p>Kundalik suv, elektr va chiqindi sarfi.</p></div>
+<div class="card"><b>🎯 Challenge</b><p>Har kuni yangi eko-vazifa va ballar.</p></div>
+<div class="card"><b>🤖 Eco AI</b><p>Sarfingizga qarab aqlli maslahatlar.</p></div>
+<div class="card"><b>📊 Hisobotlar</b><p>Haftalik va oylik natijalar.</p></div></div>
+<blockquote>“{{ quote }}”</blockquote></section>
+<footer>© EcoLife</footer>
+<script src="{% static 'core/cosmos.js' %}"></script></body></html>

@@ -1,0 +1,9 @@
+{% load static %}<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoLife</title><link rel="stylesheet" href="{% static 'core/style.css' %}"><style>body{font-size:18px}nav a,nav span{font-size:16px}button,.btn{min-height:44px}body.dark{background:#14251d;color:#f1fff4}body.dark .pn,body.dark .st,body.dark .tip{background:#20382b;color:#f1fff4}</style></head><body class="app">
+{% if user.is_authenticated %}<div class="shell"><aside class="side"><a class="brand" href="/">🌿 EcoLife<small>Better Habits • Greener Future</small></a>
+<nav>{% for n in modules %}{% if "Eco Map" not in n.t %}{% if n.url %}<a href="{% if n.url == 'module' %}{% url 'module' forloop.counter %}{% else %}{% url n.url %}{% endif %}" class="{% if request.resolver_match.url_name == n.url and forloop.counter != 4 %}on{% endif %}">{{ n.t }}</a>{% else %}<span title="Tez orada">{{ n.t }}</span>{% endif %}{% endif %}{% endfor %}</nav>
+<div class="sb"><a href="{% url 'logout' %}">🔐 Chiqish</a></div></aside>
+<section class="main"><div class="topbar"><div class="search">⌕ Qidiring...</div><div class="who">☼ ◐ ♧ 🔔 <b><i class="av">●</i> {{ user.first_name }}</b></div></div>
+{% else %}<header class="nav solid"><a class="logo" href="/">🌿 EcoLife</a><nav><a href="{% url 'login' %}">Kirish</a><a href="{% url 'register' %}" class="btn">Ro‘yxatdan o‘tish</a></nav></header><main class="wrap top">{% endif %}
+{% block c %}{% endblock %}
+{% if user.is_authenticated %}</section></div>{% else %}</main>{% endif %}<button id="themeToggle" type="button">☀️ / 🌙</button><script>const k="ecolife-theme";if(localStorage.getItem(k)==="dark")document.body.classList.add("dark");document.getElementById("themeToggle").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem(k,document.body.classList.contains("dark")?"dark":"light")}</script></body></html>

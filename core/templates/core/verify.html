@@ -1,0 +1,4 @@
+{% extends 'core/base.html' %}{% block c %}<div class="pn narrow"><h2>Shaxsni tasdiqlash</h2>
+<p>1) Telegram botni oching va <b>Start</b> bosing.<br>2) «📱 Raqamni yuborish» tugmasini bosing.</p><p><a class="btn" target="_blank" href="{{ link }}">✈️ Telegramni ochish</a></p>
+<p id="w">Tasdiqlash kutilmoqda…</p></div><script>
+const t=setInterval(async()=>{const r=await (await fetch('{% url "verify_status" %}')).json();if(r.ok){clearInterval(t);document.getElementById('w').innerHTML='✅ Tasdiqlandi! <a href="{% url "login" %}">Kirish</a>'}},2000)</script>{% endblock %}
